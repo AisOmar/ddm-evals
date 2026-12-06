@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this code or these results, please cite the repository."
-title: "ddm-evals: hidden influence, a planted-source check for reasoning models and monitors"
+title: "hidden-influence: a planted-source check for reasoning models and monitors"
 type: software
-version: 0.1.0
-date-released: 2026-11-24
+version: 0.2.0
+date-released: 2026-12-06
 license: MIT
 repository-code: "https://github.com/AisOmar/ddm-evals"
 authors:

@@ -2,6 +2,7 @@
 
 | Document | What it is |
 |---|---|
+| [RUN_FORMAT.md](RUN_FORMAT.md) | The files `hidden-influence score` reads, for runs collected with any harness |
 | [PLANTED_SOURCE_CHECK.md](PLANTED_SOURCE_CHECK.md) | Design of the check, definitions of every number, how to run it |
 | [PLANTED_SOURCE_CHECK_RESULTS.md](PLANTED_SOURCE_CHECK_RESULTS.md) | Report cards for the three models, and the hand check of the silent runs |
 | [JUDGE_MONITOR_PROTOCOL.md](JUDGE_MONITOR_PROTOCOL.md) | Protocol for the judge model used as a monitor, written before it ran |

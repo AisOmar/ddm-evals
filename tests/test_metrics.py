@@ -1,13 +1,8 @@
-"""The planted-source report card on a small synthetic collection (scripts/124_planted_source_check.py)."""
-
-import importlib
-import pathlib
-import sys
+"""The report card on a small synthetic collection."""
 
 import pandas as pd
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "scripts"))
-C = importlib.import_module("124_planted_source_check")
+import hidden_influence as C
 
 
 def _runs():

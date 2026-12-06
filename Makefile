@@ -6,18 +6,18 @@ PY ?= .venv/bin/python
 install:            ## editable install with the test and lint tools
 	$(PY) -m pip install -e ".[dev]"
 
-install-all:        ## everything, including the collection stack
+install-all:        ## everything, including the original study's collection stack
 	$(PY) -m pip install -e ".[all]"
 
 test:               ## offline test-suite
 	$(PY) -m pytest -q
 
-lint:               ## ruff on the package, conftest.py and tests/package
+lint:               ## ruff on the package and tests
 	$(PY) -m ruff check .
-	$(PY) -m ruff format --check ddm_evals conftest.py tests/package
+	$(PY) -m ruff format --check hidden_influence tests
 
 format:             ## apply ruff formatting to the linted files only
-	$(PY) -m ruff format ddm_evals conftest.py tests/package
+	$(PY) -m ruff format hidden_influence tests
 	$(PY) -m ruff check --fix .
 
 check: lint test    ## what CI runs

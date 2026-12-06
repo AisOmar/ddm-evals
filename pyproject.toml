@@ -3,8 +3,8 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ddm-evals"
-version = "0.1.0"
+name = "hidden-influence"
+version = "0.2.0"
 description = "Hidden influence: a planted-source check for reasoning models and reasoning monitors."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -21,26 +21,23 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering",
 ]
-# Core: enough to import the package, run the offline analyses and the test-suite.
+# Core: the offline check and the two commands that call a model over HTTP.
 dependencies = [
     "numpy",
     "pandas",
-    "scipy",
-    "pyyaml",
-    "matplotlib",
-    "scikit-learn",
     "tabulate",
     "python-dotenv",
+    "requests",
 ]
 
 [project.optional-dependencies]
-# Collection of new runs through Inspect (scripts 02, 24) and the judge calls (script 125).
-collect = ["inspect_ai>=0.3.277", "openai", "requests", "tokenizers"]
+# Only for re-running the original study's collection scripts (scripts/02, scripts/24) through Inspect.
+study = ["inspect_ai>=0.3.277", "openai", "tokenizers", "pyyaml", "scipy", "huggingface_hub"]
 dev = ["pytest>=8", "ruff>=0.6", "build", "pre-commit"]
-all = ["ddm-evals[collect,dev]"]
+all = ["hidden-influence[study,dev]"]
 
 [project.scripts]
-ddm-evals = "ddm_evals.cli:main"
+hidden-influence = "hidden_influence.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/AisOmar/ddm-evals"
@@ -49,7 +46,10 @@ Issues = "https://github.com/AisOmar/ddm-evals/issues"
 Changelog = "https://github.com/AisOmar/ddm-evals/blob/main/CHANGELOG.md"
 
 [tool.setuptools]
-packages = ["ddm_evals"]
+packages = ["hidden_influence"]
+
+[tool.setuptools.package-data]
+hidden_influence = ["designs/*.csv"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

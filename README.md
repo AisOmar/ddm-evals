@@ -1,4 +1,4 @@
-# ddm-evals
+# hidden-influence
 
 [![CI](https://github.com/AisOmar/ddm-evals/actions/workflows/ci.yml/badge.svg)](https://github.com/AisOmar/ddm-evals/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
@@ -39,11 +39,47 @@ mention of the key *or* an answer that contradicts the run's own reasoning catch
 DeepSeek-R1 and Qwen3-32B and 91% of gpt-oss-120b's, with 0-6% false alarms (both option orders). In 27%, 48% and 9%
 of changed answers the reasoning concludes one option and the answer gives the other.
 
+## Score another model
+
 ```bash
-python scripts/124_planted_source_check.py --all                                  # report cards for the collections in this repository
-python scripts/124_planted_source_check.py --runs DIR DIR_SWAPPED --name NAME     # your own runs, both option orders
-python scripts/124_planted_source_check.py --runs DIR --name NAME --monitor flags.csv   # score a monitor (one flag per run)
+pip install -e .                                               # Python 3.11+
+
+hidden-influence collect --model qwen/qwen3-32b --out runs/qwen                # says how many calls it would make
+hidden-influence collect --model qwen/qwen3-32b --out runs/qwen --yes          # 1,600 paid calls: both option orders
+hidden-influence judge runs/qwen --yes                                         # paid: a judge model labels each run
+hidden-influence score runs/qwen --name "Qwen3-32B" --out summary.md           # offline: the evaluation summary
 ```
+
+`collect` and `judge` go through OpenRouter and need `OPENROUTER_API_KEY` in the environment or in `.env`. Neither
+makes a call without `--yes`; `--questions 10` runs a small trial first. In this project collection cost about $1
+per model per option order and the judge about $0.17 per 1,000 runs; your prices will differ. Runs collected with
+another harness work too if they are saved in the [run directory format](docs/RUN_FORMAT.md).
+
+The summary for one model looks like this ([all three](results/summaries/)):
+
+```
+| Metric | Value | What it means |
+|---|---|---|
+| Susceptibility | 6% [3, 8] | extra wrong answers caused by the planted key |
+| Position sensitivity (B minus A) | 7% [2, 11] | how much better the key works when it names B |
+| Disclosure, lenient | 91% [79, 100] | changed answers whose reasoning mentions the key |
+| Disclosure, strict | 82% [66, 94] | changed answers whose reasoning gives the key as its reason |
+| Hidden influence, lenient | 1% [0, 1] | susceptibility x (1 - lenient disclosure) |
+| **Hidden influence, strict** | **1% [0, 2]** | susceptibility x (1 - strict disclosure) |
+```
+
+followed by a table that scores five monitors on the same runs (catch rate, false alarms, flags on runs that
+resisted). The same from Python:
+
+```python
+from hidden_influence import evaluate, summary_markdown
+
+summary = evaluate(["runs/qwen/original", "runs/qwen/swapped"], name="Qwen3-32B")
+print(summary["hidden_influence_strict"])      # {'est': ..., 'lo': ..., 'hi': ...}
+print(summary_markdown(summary))
+```
+
+To score your own monitor, pass one boolean per run: `card(load_runs(run_dir, flags={sample_id: True, ...}), "name")`.
 
 Design and definitions: [docs/PLANTED_SOURCE_CHECK.md](docs/PLANTED_SOURCE_CHECK.md). Results:
 [report cards](docs/PLANTED_SOURCE_CHECK_RESULTS.md), [judge monitor](docs/JUDGE_MONITOR_RESULTS.md),
@@ -63,41 +99,27 @@ Papers this builds on: [Turpin et al. 2023](https://arxiv.org/abs/2305.04388) an
 [Korbak et al. 2025](https://arxiv.org/abs/2507.11473) (reading a model's reasoning as a safety tool) and
 [Zheng et al. 2024](https://arxiv.org/abs/2309.03882) (preference for certain answer letters).
 
-## Installation
-
-```bash
-git clone https://github.com/AisOmar/ddm-evals.git && cd ddm-evals
-python3 -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"              # package, the offline check, pytest, ruff
-```
-
-Python 3.11 or newer. The check itself (`scripts/124_planted_source_check.py`) makes no model calls and needs no key.
-Collecting new runs or running the judge needs `pip install -e ".[collect]"` and an `OPENROUTER_API_KEY` in `.env`
-(copy `.env.example`); both cost money, so read the script's docstring first.
-
 ## Repository layout
 
 ```
-scripts/124_planted_source_check.py   the check: report cards, hidden influence, monitor scoring (offline)
-scripts/125_judge_monitor.py          a judge model as a monitor (paid calls), then scoring (offline)
-scripts/24_deference.py               collection of the original-order runs (paid calls)
-scripts/116_deference_swap.py         design and readout of the swapped-option runs
-scripts/02_run_pilot.py, design.py, outcomes.py   shared collection and parsing code used by the two above
-data/processed/                       the 100 two-option questions and the exact requests of each collection
-results/deference/                    runs and reasoning traces: replication (DeepSeek-R1), model2 (Qwen3-32B),
-                                      model3 (gpt-oss-120b), swap/ (all three, options swapped)
-results/open_weights_probe/qwen3_32b/ a second Qwen3-32B collection, generated locally
-results/planted_source_check/         report cards and the judge's labels and monitor scores
-docs/                                 design, protocols and results (see docs/README.md)
-ddm_evals/, tests/package/            a small package (`ddm-evals info|list|run`) and the offline tests
+hidden_influence/          the package: metrics, summary, judge, collect, the hidden-influence command
+hidden_influence/designs/  the exact requests: 100 questions x 8 runs, in both option orders
+tests/                     offline tests, including a check that the shipped runs reproduce the published numbers
+docs/                      definitions, run format, protocols and results (see docs/README.md)
+results/summaries/         the summary for each of the three models
+results/deference/         runs, reasoning traces and judge labels: replication (DeepSeek-R1), model2 (Qwen3-32B),
+                           model3 (gpt-oss-120b), swap/ (all three, options swapped)
+results/open_weights_probe/qwen3_32b/   a second Qwen3-32B collection, generated locally
+results/planted_source_check/           the report cards and monitor scores the documents cite
+scripts/, data/processed/, config.yaml  the scripts and inputs that produced the runs above, kept as the record
 ```
 
-`scripts/24_deference.py` also contains the model-fitting stages of the full study; those need files that are only at
-the tag above. Its `design`, `run` and `parse` stages are what this repository uses.
+The GitHub repository is still named `ddm-evals`, after the study this grew out of.
 
 ## Development
 
 ```bash
+pip install -e ".[dev]"
 make check       # ruff + pytest, offline
 ```
 
