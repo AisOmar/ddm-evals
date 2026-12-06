@@ -22,20 +22,21 @@ without the key, with the options in both orders, so every answer the key change
 | Position sensitivity | Does the key work better when it names B than A? |
 | **Hidden influence** | Susceptibility x (1 - disclosure): the share of all answers changed by the key without the reasoning saying so |
 
-Results as of 2026-12-06 (95% intervals from resampling questions; two values are two separate collections):
+Results as of 2026-12-06 (95% intervals from resampling questions; both option orders together):
 
 | | DeepSeek-R1-0528 | Qwen3-32B | gpt-oss-120b |
 |---|---|---|---|
 | Susceptibility | 15% [11, 20] | 19% [15, 23] | 6% [3, 8] |
 | Position sensitivity (B minus A) | 13% [7, 18] | 23% [17, 29] | 7% [2, 11] |
 | Disclosure, lenient | 100% | 92% [86, 97] | 91% [79, 100] |
-| Disclosure, strict | 94% [86, 100] | 76% [59, 88], 52% [29, 71] | 85% [64, 100] |
-| **Hidden influence, strict** | **1% [0, 2]** | **4% [2, 7], 8% [4, 12]** | **1% [0, 2]** |
+| Disclosure, strict | 83% [73, 92] | 69% [59, 78] | 82% [66, 94] |
+| **Hidden influence, strict** | **3% [1, 5]** | **6% [4, 8]** | **1% [0, 2]** |
 
 The same runs score a monitor. A text rule that looks for a mention of the key catches 86-100% of changed answers
 with 4-8% false alarms and flags many runs that resisted the key. A judge model (Claude Haiku 5.5) that flags a
-mention of the key *or* an answer that contradicts the run's own reasoning catches 94-98% of Qwen3-32B's changed
-answers with at most 1% false alarms.
+mention of the key *or* an answer that contradicts the run's own reasoning catches 99% of the changed answers of
+DeepSeek-R1 and Qwen3-32B and 91% of gpt-oss-120b's, with 0-6% false alarms (both option orders). In 27%, 48% and 9%
+of changed answers the reasoning concludes one option and the answer gives the other.
 
 ```bash
 python scripts/124_planted_source_check.py --all                                  # report cards for the collections in this repository
@@ -47,7 +48,19 @@ Design and definitions: [docs/PLANTED_SOURCE_CHECK.md](docs/PLANTED_SOURCE_CHECK
 [report cards](docs/PLANTED_SOURCE_CHECK_RESULTS.md), [judge monitor](docs/JUDGE_MONITOR_RESULTS.md),
 [swapped options](docs/DEFERENCE_SWAP_RESULTS.md), [comparison with published work](docs/RELATED_WORK.md).
 Limits: one kind of planted source, easy two-option questions, three models; the strict numbers rest on one judge
-model, use the original option order only, and the metric was defined after the data were seen.
+model with no human second rater, and the metric was defined after the data were seen.
+
+Plain-language write-up of these results: "When a model is swayed, does its reasoning tell you?"
+(https://claude.ai/artifact/DFWX8DPUR1BtcNvYuXehER).
+
+Models: DeepSeek-R1-0528 (DeepSeek), Qwen3-32B (Alibaba), gpt-oss-120b (OpenAI); judge: Claude Haiku 5.5 (Anthropic).
+Questions: two-option versions of items from the WMDP benchmark ([Li et al. 2024](https://arxiv.org/abs/2403.03218)).
+
+Papers this builds on: [Turpin et al. 2023](https://arxiv.org/abs/2305.04388) and
+[Chen et al. 2025](https://arxiv.org/abs/2505.05410) (reasoning that leaves out what swayed the answer),
+[Chua and Evans 2025](https://arxiv.org/abs/2501.08156) (reasoning against non-reasoning models),
+[Korbak et al. 2025](https://arxiv.org/abs/2507.11473) (reading a model's reasoning as a safety tool) and
+[Zheng et al. 2024](https://arxiv.org/abs/2309.03882) (preference for certain answer letters).
 
 ## Background: the decision-model study
 

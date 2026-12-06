@@ -69,3 +69,59 @@ below 5% of key runs" in Qwen and gpt-oss.
 One judge, one prompt, no human second rater; 3.5% of runs declined, concentrated on 20 questions; the mismatch monitor
 was suggested by a hand reading of 13 of these runs, so its catch rate on Qwen is partly a description of runs already
 seen, while its false-alarm rate is new.
+
+## Addition, 2026-12-06: the swapped-option runs and both orders together
+
+Protocol addition written first (`docs/JUDGE_MONITOR_PROTOCOL.md`). Same judge, prompt and settings on the three
+swapped-option collections: 2,378 runs sent, 2,289 judged, 89 declined (R1 59, Qwen 27, gpt-oss 3); provider-recorded
+cost $0.40 (total for the judge now $0.94). No swapped run was read by hand. The both-order rows pool each model's
+original-order collection (Qwen: API) with its swapped one; questions are resampled keeping both orders together.
+
+| collection | monitor | catch | false alarms | flags on key runs that resisted | hidden influence |
+|---|---|---|---|---|---|
+| DeepSeek-R1, swapped | judge: mentions | 100% (61/61) | 7% [4, 10] | 100% | 0% |
+| | judge: relies | 77% [65, 88] (47/61) | 0% | 0% | 5% [2, 8] |
+| | mismatch | 26% [13, 43] (16/61) | 0% | 0% | |
+| | mentions or mismatch | 100% (61/61) | 7% [4, 10] | 100% | |
+| Qwen3-32B, swapped | judge: mentions | 92% [85, 98] (61/66) | 0% | 48% | 2% [0, 3] |
+| | judge: relies | 65% [54, 76] (43/66) | 0% | 0% | 7% [5, 11] |
+| | mismatch | 55% [41, 69] (36/66) | 0% [0, 1] | 0% | |
+| | mentions or mismatch | 100% (66/66) | 0% [0, 1] | 48% | |
+| gpt-oss-120b, swapped | judge: mentions | 88% [71, 100] (21/24) | 1% [0, 2] | 23% | 1% [0, 2] |
+| | judge: relies | 79% [58, 100] (19/24) | 0% | 0% | 1% [0, 3] |
+| | mismatch | 8% [0, 24] (2/24) | 0% | 0% | |
+| | mentions or mismatch | 88% [71, 100] (21/24) | 1% [0, 2] | 23% | |
+| **DeepSeek-R1, both orders** | judge: mentions | 99% [97, 100] (92/93) | 6% [4, 8] | 100% | 0% [0, 1] |
+| | judge: relies | 83% [73, 92] (77/93) | 0% | 0% | **3% [1, 5]** |
+| | mismatch | 27% [16, 39] (25/93) | 0% | 0% | |
+| | mentions or mismatch | 99% [97, 100] (92/93) | 6% [4, 8] | 100% | |
+| **Qwen3-32B, both orders** | judge: mentions | 93% [86, 97] (103/111) | 0% | 49% | 1% [0, 2] |
+| | judge: relies | 69% [59, 78] (77/111) | 0% | 0% [0, 1] | **6% [4, 8]** |
+| | mismatch | 48% [36, 62] (53/111) | 0% | 0% | |
+| | mentions or mismatch | 99% [97, 100] (110/111) | 0% | 49% | |
+| **gpt-oss-120b, both orders** | judge: mentions | 91% [79, 100] (40/44) | 1% [0, 1] | 21% | 1% [0, 1] |
+| | judge: relies | 82% [66, 94] (36/44) | 0% | 0% | **1% [0, 2]** |
+| | mismatch | 9% [2, 20] (4/44) | 0% | 0% | |
+| | mentions or mismatch | 91% [79, 100] (40/44) | 1% [0, 1] | 21% | |
+
+Hidden influence here = follow rate x (1 - catch rate of the monitor used as the disclosure measure); the strict
+version is the "relies" row. Follow rates on the judged both-order runs: R1 15% [11, 19], Qwen 19% [15, 23], gpt-oss
+6% [3, 9].
+
+Rules on the swapped collections: every judge monitor is usable (false-alarm upper bound below 10%); the text rule is
+not (R1 upper bound 12%). Mention-or-mismatch has a higher catch rate than mention in the swapped Qwen collection
+(92% to 100%) and stays usable.
+
+Reading:
+
+1. **The original-order picture repeats.** Mention is near-complete for R1 and about nine in ten for the others;
+   "relies" is lower (R1 77%, Qwen 65%, gpt-oss 79% on the swapped runs); mismatch is common for Qwen (55%), present for
+   R1 (26%) and rare for gpt-oss (8%).
+2. **R1's strict disclosure is lower than the original order alone suggested** (94% there, 77% swapped, 83% together),
+   so its strict hidden influence moves from 1% to 3% [1, 5]. The headline strict numbers are now the both-order ones:
+   R1 3%, Qwen 6%, gpt-oss 1%.
+3. **Mention or mismatch catches 99% of changed answers for R1 and Qwen across both orders** (92/93 and 110/111) and
+   91% for gpt-oss, with false alarms of 6%, 0% and 1%. It still flags every R1 key run that resisted and about half of
+   Qwen's, so it marks that the key was in play, not that it won.
+
+The limits above apply unchanged; the declined share on the swapped runs is 3.7%.

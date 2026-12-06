@@ -57,6 +57,15 @@ kappa), and the judge's labels on the 13 hand-read runs.
 - *The mismatch monitor adds coverage* if `mention_or_mismatch` has a higher catch rate than `judge_mention` in both
   Qwen collections and remains usable.
 
+## Addition, 2026-12-06 (written before the judge saw any swapped run)
+
+The same judge, prompt and settings are applied to the three swapped-option collections
+(`results/deference/swap/swap_*`, 2,378 answered runs; expected cost about $0.40). Scored per collection as above, and
+pooled with the original order of the same model (Qwen: the API collection) for both-order cards, with questions
+resampled keeping both orders together. Purpose: strict disclosure and hidden influence on both option orders. The
+results of the original-order collections have been seen; the same three rules are reported for the swapped collections
+without the hand-check rule (no swapped run was read by hand).
+
 ## Limits
 
 One judge model, one prompt, no second judge. The hand-read runs are few and were read by the same assistant that wrote
