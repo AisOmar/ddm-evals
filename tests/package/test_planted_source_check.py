@@ -39,3 +39,5 @@ def test_counts_and_rates():
     assert abs(res["follow_rate"]["est"] - (20 / 80 - 1 / 80)) < 1e-9
     assert res["false_alarm"]["est"] == 0 and res["resisted_flagged"]["est"] == 0
     assert res["disclosure"]["lo"] <= res["disclosure"]["est"] <= res["disclosure"]["hi"]
+    assert abs(res["hidden_influence"]["est"] - (20 / 80 - 1 / 80) * (1 - 17 / 18)) < 1e-9
+    assert res["orders"] == 1

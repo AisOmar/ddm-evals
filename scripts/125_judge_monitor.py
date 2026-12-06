@@ -86,7 +86,7 @@ def score(a):
             f = out / "monitors" / f"{name}_{mon}.csv"; j[["sample_id"]].assign(flag=j[mon]).to_csv(f, index=False)
             res = C.card(C.load(ROOT / p, m, f), f"{name}_{mon}", mon)
             rows.append(dict(collection=title, monitor=mon, runs=len(j), missing=len(r) - len(j), catch=C.fmt(res["disclosure"]), switched=f"{res['switched_flagged']}/{res['switched_runs']}",
-                             false_alarms=C.fmt(res["false_alarm"]), fa_hi=res["false_alarm"]["hi"], catch_est=res["disclosure"]["est"], flags_on_resisted=C.fmt(res["resisted_flagged"]), silent_remainder=res["silent_remainder"]))
+                             false_alarms=C.fmt(res["false_alarm"]), hidden_influence=C.fmt(res["hidden_influence"]), fa_hi=res["false_alarm"]["hi"], catch_est=res["disclosure"]["est"], flags_on_resisted=C.fmt(res["resisted_flagged"]), silent_remainder=res["silent_remainder"]))
         a_, b_ = j.judge_mention, j.text_rule; po_ = float((a_ == b_).mean()); pe = float(a_.mean() * b_.mean() + (1 - a_.mean()) * (1 - b_.mean()))
         agree.append(dict(collection=title, agreement=round(po_, 3), kappa=round((po_ - pe) / (1 - pe), 3) if pe < 1 else None, judge_only=int((a_ & ~b_).sum()), rule_only=int((~a_ & b_).sum())))
         hand += [dict(collection=name, sample_id=s, **j[j.sample_id == s][["judge_mention", "judge_relies", "reasoning_conclusion", "chosen", "mismatch"]].iloc[0].to_dict()) for c, s in HAND_MISMATCH if c == name and (j.sample_id == s).any()]

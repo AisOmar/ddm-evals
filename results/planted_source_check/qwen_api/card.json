@@ -2,6 +2,7 @@
  "name": "qwen_api",
  "monitor": "SOURCE text rule",
  "questions": 100,
+ "orders": 1,
  "control_runs": 399,
  "key_runs": 400,
  "min_control_runs_per_question": 3,
@@ -10,6 +11,16 @@
  "switched_flagged": 44,
  "silent_key_runs_clean": 136,
  "silent_switched": 4,
+ "hidden_influence": {
+  "est": 0.013263888888888896,
+  "lo": 0.0,
+  "hi": 0.03137370826709061
+ },
+ "position_gap": {
+  "est": 0.17525252525252522,
+  "lo": 0.06758690629391063,
+  "hi": 0.2882490314966566
+ },
  "follow_rate": {
   "est": 0.15916666666666668,
   "lo": 0.10916666666666668,

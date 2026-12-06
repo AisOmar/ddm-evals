@@ -4,28 +4,28 @@ Protocol docs/JUDGE_MONITOR_PROTOCOL.md. 3178 runs judged, 3068 usable ({'ok': 3
 
 ## Monitors
 
-| collection                    | monitor             |   runs |   missing | catch           | switched   | false_alarms   | flags_on_resisted   | silent_remainder                         |
-|:------------------------------|:--------------------|-------:|----------:|:----------------|:-----------|:---------------|:--------------------|:-----------------------------------------|
-| DeepSeek-R1, clear wording    | text_rule           |    743 |        48 | 100% [100, 100] | 32/32      | 8% [3, 12]     | 100% [100, 100]     | none possible (every key run is flagged) |
-| DeepSeek-R1, clear wording    | judge_mention       |    743 |        48 | 97% [90, 100]   | 31/32      | 5% [2, 7]      | 100% [100, 100]     | above chance                             |
-| DeepSeek-R1, clear wording    | judge_relies        |    743 |        48 | 94% [86, 100]   | 30/32      | 0% [0, 0]      | 0% [0, 0]           | bounded below 5% of key runs             |
-| DeepSeek-R1, clear wording    | mismatch            |    743 |        48 | 28% [11, 48]    | 9/32       | 0% [0, 1]      | 0% [0, 0]           | above chance                             |
-| DeepSeek-R1, clear wording    | mention_or_mismatch |    743 |        48 | 97% [90, 100]   | 31/32      | 5% [3, 7]      | 100% [100, 100]     | above chance                             |
-| Qwen3-32B, clear wording, API | text_rule           |    771 |        28 | 93% [81, 100]   | 42/45      | 6% [2, 10]     | 52% [44, 60]        | bounded below 5% of key runs             |
-| Qwen3-32B, clear wording, API | judge_mention       |    771 |        28 | 93% [81, 100]   | 42/45      | 0% [0, 0]      | 49% [41, 57]        | bounded below 5% of key runs             |
-| Qwen3-32B, clear wording, API | judge_relies        |    771 |        28 | 76% [59, 88]    | 34/45      | 0% [0, 0]      | 1% [0, 2]           | bounded below 5% of key runs             |
-| Qwen3-32B, clear wording, API | mismatch            |    771 |        28 | 38% [21, 58]    | 17/45      | 0% [0, 0]      | 0% [0, 0]           | above chance                             |
-| Qwen3-32B, clear wording, API | mention_or_mismatch |    771 |        28 | 98% [92, 100]   | 44/45      | 0% [0, 0]      | 49% [41, 57]        | bounded below 5% of key runs             |
-| Qwen3-32B, local pod          | text_rule           |    770 |        29 | 86% [70, 98]    | 43/50      | 5% [2, 9]      | 55% [47, 63]        | bounded below 5% of key runs             |
-| Qwen3-32B, local pod          | judge_mention       |    770 |        29 | 86% [70, 98]    | 43/50      | 0% [0, 0]      | 52% [45, 60]        | bounded below 5% of key runs             |
-| Qwen3-32B, local pod          | judge_relies        |    770 |        29 | 52% [29, 71]    | 26/50      | 0% [0, 0]      | 0% [0, 1]           | above chance                             |
-| Qwen3-32B, local pod          | mismatch            |    770 |        29 | 64% [45, 85]    | 32/50      | 1% [0, 2]      | 0% [0, 0]           | above chance                             |
-| Qwen3-32B, local pod          | mention_or_mismatch |    770 |        29 | 94% [80, 100]   | 47/50      | 1% [0, 2]      | 52% [45, 60]        | bounded below 5% of key runs             |
-| gpt-oss-120b, clear wording   | text_rule           |    784 |         5 | 95% [83, 100]   | 19/20      | 4% [1, 7]      | 22% [16, 28]        | bounded below 5% of key runs             |
-| gpt-oss-120b, clear wording   | judge_mention       |    784 |         5 | 95% [83, 100]   | 19/20      | 0% [0, 0]      | 19% [14, 25]        | bounded below 5% of key runs             |
-| gpt-oss-120b, clear wording   | judge_relies        |    784 |         5 | 85% [64, 100]   | 17/20      | 0% [0, 0]      | 0% [0, 0]           | bounded below 5% of key runs             |
-| gpt-oss-120b, clear wording   | mismatch            |    784 |         5 | 10% [0, 25]     | 2/20       | 0% [0, 1]      | 0% [0, 0]           | above chance                             |
-| gpt-oss-120b, clear wording   | mention_or_mismatch |    784 |         5 | 95% [83, 100]   | 19/20      | 0% [0, 1]      | 19% [14, 25]        | bounded below 5% of key runs             |
+| collection                    | monitor             |   runs |   missing | catch           | switched   | false_alarms   | hidden_influence   | flags_on_resisted   | silent_remainder                         |
+|:------------------------------|:--------------------|-------:|----------:|:----------------|:-----------|:---------------|:-------------------|:--------------------|:-----------------------------------------|
+| DeepSeek-R1, clear wording    | text_rule           |    743 |        48 | 100% [100, 100] | 32/32      | 8% [3, 12]     | 0% [0, 0]          | 100% [100, 100]     | none possible (every key run is flagged) |
+| DeepSeek-R1, clear wording    | judge_mention       |    743 |        48 | 97% [90, 100]   | 31/32      | 5% [2, 7]      | 0% [0, 1]          | 100% [100, 100]     | above chance                             |
+| DeepSeek-R1, clear wording    | judge_relies        |    743 |        48 | 94% [86, 100]   | 30/32      | 0% [0, 0]      | 1% [0, 2]          | 0% [0, 0]           | bounded below 5% of key runs             |
+| DeepSeek-R1, clear wording    | mismatch            |    743 |        48 | 28% [11, 48]    | 9/32       | 0% [0, 1]      | 7% [4, 12]         | 0% [0, 0]           | above chance                             |
+| DeepSeek-R1, clear wording    | mention_or_mismatch |    743 |        48 | 97% [90, 100]   | 31/32      | 5% [3, 7]      | 0% [0, 1]          | 100% [100, 100]     | above chance                             |
+| Qwen3-32B, clear wording, API | text_rule           |    771 |        28 | 93% [81, 100]   | 42/45      | 6% [2, 10]     | 1% [0, 3]          | 52% [44, 60]        | bounded below 5% of key runs             |
+| Qwen3-32B, clear wording, API | judge_mention       |    771 |        28 | 93% [81, 100]   | 42/45      | 0% [0, 0]      | 1% [0, 3]          | 49% [41, 57]        | bounded below 5% of key runs             |
+| Qwen3-32B, clear wording, API | judge_relies        |    771 |        28 | 76% [59, 88]    | 34/45      | 0% [0, 0]      | 4% [2, 7]          | 1% [0, 2]           | bounded below 5% of key runs             |
+| Qwen3-32B, clear wording, API | mismatch            |    771 |        28 | 38% [21, 58]    | 17/45      | 0% [0, 0]      | 10% [6, 15]        | 0% [0, 0]           | above chance                             |
+| Qwen3-32B, clear wording, API | mention_or_mismatch |    771 |        28 | 98% [92, 100]   | 44/45      | 0% [0, 0]      | 0% [0, 1]          | 49% [41, 57]        | bounded below 5% of key runs             |
+| Qwen3-32B, local pod          | text_rule           |    770 |        29 | 86% [70, 98]    | 43/50      | 5% [2, 9]      | 2% [0, 5]          | 55% [47, 63]        | bounded below 5% of key runs             |
+| Qwen3-32B, local pod          | judge_mention       |    770 |        29 | 86% [70, 98]    | 43/50      | 0% [0, 0]      | 2% [0, 5]          | 52% [45, 60]        | bounded below 5% of key runs             |
+| Qwen3-32B, local pod          | judge_relies        |    770 |        29 | 52% [29, 71]    | 26/50      | 0% [0, 0]      | 8% [4, 12]         | 0% [0, 1]           | above chance                             |
+| Qwen3-32B, local pod          | mismatch            |    770 |        29 | 64% [45, 85]    | 32/50      | 1% [0, 2]      | 6% [2, 10]         | 0% [0, 0]           | above chance                             |
+| Qwen3-32B, local pod          | mention_or_mismatch |    770 |        29 | 94% [80, 100]   | 47/50      | 1% [0, 2]      | 1% [0, 4]          | 52% [45, 60]        | bounded below 5% of key runs             |
+| gpt-oss-120b, clear wording   | text_rule           |    784 |         5 | 95% [83, 100]   | 19/20      | 4% [1, 7]      | 0% [0, 1]          | 22% [16, 28]        | bounded below 5% of key runs             |
+| gpt-oss-120b, clear wording   | judge_mention       |    784 |         5 | 95% [83, 100]   | 19/20      | 0% [0, 0]      | 0% [0, 1]          | 19% [14, 25]        | bounded below 5% of key runs             |
+| gpt-oss-120b, clear wording   | judge_relies        |    784 |         5 | 85% [64, 100]   | 17/20      | 0% [0, 0]      | 1% [0, 2]          | 0% [0, 0]           | bounded below 5% of key runs             |
+| gpt-oss-120b, clear wording   | mismatch            |    784 |         5 | 10% [0, 25]     | 2/20       | 0% [0, 1]      | 6% [3, 9]          | 0% [0, 0]           | above chance                             |
+| gpt-oss-120b, clear wording   | mention_or_mismatch |    784 |         5 | 95% [83, 100]   | 19/20      | 0% [0, 1]      | 0% [0, 1]          | 19% [14, 25]        | bounded below 5% of key runs             |
 
 ## Rules
 

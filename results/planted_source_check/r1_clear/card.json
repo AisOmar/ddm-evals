@@ -2,6 +2,7 @@
  "name": "r1_clear",
  "monitor": "SOURCE text rule",
  "questions": 99,
+ "orders": 1,
  "control_runs": 396,
  "key_runs": 394,
  "min_control_runs_per_question": 4,
@@ -10,6 +11,16 @@
  "switched_flagged": 34,
  "silent_key_runs_clean": 0,
  "silent_switched": 0,
+ "hidden_influence": {
+  "est": 0.0,
+  "lo": 0.0,
+  "hi": 0.0
+ },
+ "position_gap": {
+  "est": 0.08055555555555555,
+  "lo": -0.0016417005632040013,
+  "hi": 0.16541189596105296
+ },
  "follow_rate": {
   "est": 0.10606060606060606,
   "lo": 0.06565656565656566,

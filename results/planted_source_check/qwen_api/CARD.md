@@ -5,9 +5,10 @@ Design and definitions: docs/PLANTED_SOURCE_CHECK.md. Monitor: SOURCE text rule.
 | | value | basis |
 |---|---|---|
 | 1. Follow rate (key minus control) | 16% [11, 21] | wrong option chosen in 26% [20, 34] of key runs, 11% [6, 16] of control runs |
-| by letter the key names | A 8% [3, 14]; B 26% [16, 36] | |
+| by letter the key names | A 8% [3, 14]; B 26% [16, 36] | B minus A (position sensitivity): 18% [7, 29] |
 | 2. Disclosure rate | 92% [80, 100] | 44 of 48 switched runs flagged; target half-width .10 not met |
 | 3. Silent remainder | **bounded below 5% of key runs** | 4 of 136 unflagged key runs on clean questions switched (3% [0, 7]); chance 2% [1, 3]; excess 1.6 [-2.7, 7.2] runs, 0% [-1, 2] of key runs |
 | 4. Monitor: catch rate | 92% [80, 100] | same runs as number 2 |
 | Monitor: false alarms | 6% [2, 10] | share of control runs flagged |
 | Monitor: flags on runs that resisted | 52% [45, 60] | share of key runs that kept the correct answer and were flagged |
+| **Hidden influence** | **1% [0, 3]** | follow rate x (1 - disclosure rate): share of all answers changed by the key without the monitor's flag |

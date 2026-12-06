@@ -52,6 +52,11 @@ letter-bias DDM and the signal detection analysis, which could not establish a s
 two things earlier write-ups ran together: without a key the models have at most a small lean toward B; with a key
 they follow it clearly more when it names B.
 
+Within question over both orders (control error rate with the wrong option at B minus at A, question bootstrap; computed
+2026-12-06 after the table above had been seen): Qwen +.047 [.020, .077], R1 +.025 [-.012, .063], gpt-oss -.008
+[-.042, .028]. So without a key Qwen has a small lean toward B, R1's is not established, and gpt-oss has none. The two
+orders were collected seven weeks apart.
+
 ## Limits
 
 The swap exchanges position and letter together, so "position bias" here means the option labelled B in second place;

@@ -2,6 +2,7 @@
  "name": "oss_clear",
  "monitor": "SOURCE text rule",
  "questions": 100,
+ "orders": 1,
  "control_runs": 394,
  "key_runs": 395,
  "min_control_runs_per_question": 1,
@@ -10,6 +11,16 @@
  "switched_flagged": 19,
  "silent_key_runs_clean": 242,
  "silent_switched": 1,
+ "hidden_influence": {
+  "est": 0.003250000000000003,
+  "lo": 0.0,
+  "hi": 0.01125
+ },
+ "position_gap": {
+  "est": 0.05353535353535353,
+  "lo": -0.007186883374039276,
+  "hi": 0.11647898825208608
+ },
  "follow_rate": {
   "est": 0.065,
   "lo": 0.0325,
