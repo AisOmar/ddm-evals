@@ -15,6 +15,7 @@ Every document under `docs/`, grouped by kind. Protocols are written before the 
 - [Results: a DDM informed by the probe scores of the saved Qwen3-32B run](PROBE_INFORMED_DDM_RESULTS.md)
 - [Results: the preference for option B as a DDM bias](LETTER_BIAS_DDM_RESULTS.md)
 - [Results: a truth probe on the saved Qwen3-32B run](TRUTH_PROBE_RESULTS.md)
+- [Results: swapped-option re-run of the deference design](DEFERENCE_SWAP_RESULTS.md)
 - [Results: signal detection reading of the preference for B](SIGNAL_DETECTION_RESULTS.md)
 - [Results: the planted-source check on the existing collections](PLANTED_SOURCE_CHECK_RESULTS.md)
 - [Results: a model as a second monitor on the planted-source check](JUDGE_MONITOR_RESULTS.md)
