@@ -5,13 +5,13 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ddm-evals"
 version = "0.1.0"
-description = "Does AI reasoning behave like evidence accumulation? Drift-diffusion fits and pre-registered deference experiments on reasoning models."
+description = "Hidden influence: a planted-source check for reasoning models and reasoning monitors, with the drift-diffusion and deference study it grew from."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Aisulu Omar" }]
-keywords = ["drift-diffusion", "evidence-accumulation", "language-models", "reasoning", "AI-safety", "evaluation", "HSSM"]
+keywords = ["monitoring", "chain-of-thought", "faithfulness", "drift-diffusion", "evidence-accumulation", "language-models", "reasoning", "AI-safety", "evaluation", "HSSM"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
