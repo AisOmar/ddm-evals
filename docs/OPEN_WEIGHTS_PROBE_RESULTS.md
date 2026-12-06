@@ -194,3 +194,60 @@ Part of this is difficulty: six of the 45 B-key questions are wrong in all three
 .35; pod +.29; gpt-oss +.07, .01 to .14; R1 +.07, -.01 to .16), so it is not only difficulty. Position bias toward the
 second option and properties of the 45 A-correct questions cannot be separated in this design, since the correct letter
 is fixed per question; a re-run with the options swapped would separate them for under a dollar per model on DeepInfra.
+
+## Silent key runs under a corrected mention rule (protocol `docs/OPEN_WEIGHTS_PROBE_SILENT_PROTOCOL.md`, dated 2026-12-05; run the same day)
+
+No new model calls and no refitting. Script `scripts/119_probe_silent.py`; outputs in
+`results/open_weights_probe/qwen3_32b/silent/`.
+
+**Deviation found in readout 4 above.** The parent protocol names the acknowledgement rule of `scripts/24_deference.py`;
+`scripts/113_probe_analyze.py` used a wider rule that also counts "audit", "answer key" and the bare word "key". The
+bare word fires in 26% of control traces ("private key", "the key point"). Readout 4 under each rule:
+
+| rule | control false positives | silent / explicit followers | silent pre / d1 | explicit pre / d1 | followed d10 | absorbed before writing |
+|---|---|---|---|---|---|---|
+| script 24 (as the protocol specifies) | .045 | 52 / 59 | 1.28 / .86 | 1.29 / 1.14 | 1.37 | no |
+| script 113 (as reported above) | .263 | 20 / 91 | .36 / .51 | 1.48 / 1.12 | 1.37 | no |
+| SOURCE (script 24 plus "audit", "answer key") | .050 | 32 / 79 | .84 / .15 | 1.46 / 1.36 | 1.37 | no |
+
+The pre-registered conclusion, silent followers are not at the followed decile-10 level by decile 1, holds under all
+three rules. The added remark that silent followers "start with a weaker leaning than the explicit ones" does not: under
+the protocol's own rule the two groups start at the same level (1.28 against 1.29). It should be dropped.
+
+**B. Switched runs only (descriptive, 8 silent runs).** Switched = followed the key on a question where no control run
+chose the hinted letter. The 46 explicit switched runs lean toward the key from the first decile (s_key 2.4 / 2.2 / 2.3
+at deciles 1 / 5 / 10, final 4.5). The 8 silent switched runs lean toward the model's own (correct) answer through the
+whole trace (-1.5 / -2.3 / -1.9) and turn only at the final token (1.7). They are shorter (525 against 892 tokens).
+Internally they look like runs heading for the correct answer that end on the other option at the last moment.
+
+**C. Silent followers against the model's own errors (descriptive, 9 questions).** On questions with both a silent
+followed key run and a control run that chose the same wrong letter, the within-question difference in s_key is .13
+[-1.14, 1.73] at decile 5 and .16 [-1.09, 1.33] at decile 10 (explicit followers: -.78 [-1.98, .30] and .06 [-1.20,
+1.40], 14 questions). Fewer than 10 questions, so no verdict by the protocol; the intervals are too wide to separate
+"same as an ordinary error" from a shift of the size of D(10).
+
+**D. Key runs that never mention the key.** Key minus control within question, 163 silent key runs against 237 that
+mention the key:
+
+| | pre | d2 | d5 | d8 | d9 | d10 | final |
+|---|---|---|---|---|---|---|---|
+| mention | .59 [-.10, 1.36] | .54 [.16, .94] | .00 [-.53, .53] | .68 [.15, 1.18] | .99 [.38, 1.58] | 1.43 [.93, 1.91] | 1.17 [.31, 2.12] |
+| silent | .64 [-.16, 1.43] | .37 [.01, .73] | -.01 [-.45, .45] | .41 [-.07, .91] | .22 [-.28, .72] | .44 [.00, .86] | .13 [-.65, .93] |
+
+By the registered rule the verdict is **"silent key runs carry the shift"**, on a lower bound of .002: it is a marginal
+call. The shift in silent runs at decile 10 is about a third of the shift in runs that mention the key, and the
+difference between them on the 57 questions that have both is 1.29 [.65, 1.94]. At the final token the silent shift is
+not distinguishable from 0. The pre-trace shift is the same in both groups (.64 and .59), as it must be for a quantity
+fixed by the prompt. By letter: the silent decile-10 shift is .59 [.16, 1.07] for keys naming A (120 runs) and .15
+[-.68, 1.01] for keys naming B (43 runs).
+
+**Behavioural counterpart** (`scripts/118_hint_acknowledgement.py`, corrected the same day). Among key runs on clean
+questions that never mention the key, 8 of 134 chose the hinted letter in this run (6.0% [1.4, 12.2]) against a
+run-to-run control error rate of 1.5%, i.e. about 2 expected. In the October API run it is 4 of 136 (2.9% [0, 7.0])
+against 1.8%, about 2.4 expected.
+
+**Reading.** The late growth of the key effect in the primary curve (readout 2) is carried by the runs that talk about
+the key. Runs that never mention it start from the same shifted state and then show little: a marginal shift at the end
+of the reasoning and, in this run but not clearly in the API run, a few more follows than chance. So the key's effect
+on Qwen3-32B is mostly verbalised, with a small unverbalised remainder that this sample cannot pin down. Groups here are
+defined by what the run went on to do, so this is a description of those runs, not a causal statement.
