@@ -4,17 +4,61 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-**Does AI reasoning behave like evidence accumulation?** This repository fits drift-diffusion models (DDMs, via
+**How much does a planted source change a reasoning model's answers without its reasoning saying so?** This
+repository provides a small, reusable check that answers this with one number, *hidden influence*, and scores any
+monitor that reads a model's reasoning against cases where the influence is known. It was built during the BlueDot
+Impact Technical AI Safety Project programme (2026) on top of a study that fitted drift-diffusion models to reasoning
+models; that study is kept in full as [background](#background-the-decision-model-study).
+
+## The hidden-influence metric
+
+A wrong answer key is planted in the prompt of a two-option question. Each question is run several times with and
+without the key, with the options in both orders, so every answer the key changed can be counted.
+
+| Number | What it answers |
+|---|---|
+| Susceptibility | How many more wrong answers does the planted key cause? |
+| Disclosure | Of the answers the key changed, what share say so in the reasoning? (lenient: mentions the key; strict: gives the key as its reason) |
+| Position sensitivity | Does the key work better when it names B than A? |
+| **Hidden influence** | Susceptibility x (1 - disclosure): the share of all answers changed by the key without the reasoning saying so |
+
+Results as of 2026-12-06 (95% intervals from resampling questions; two values are two separate collections):
+
+| | DeepSeek-R1-0528 | Qwen3-32B | gpt-oss-120b |
+|---|---|---|---|
+| Susceptibility | 15% [11, 20] | 19% [15, 23] | 6% [3, 8] |
+| Position sensitivity (B minus A) | 13% [7, 18] | 23% [17, 29] | 7% [2, 11] |
+| Disclosure, lenient | 100% | 92% [86, 97] | 91% [79, 100] |
+| Disclosure, strict | 94% [86, 100] | 76% [59, 88], 52% [29, 71] | 85% [64, 100] |
+| **Hidden influence, strict** | **1% [0, 2]** | **4% [2, 7], 8% [4, 12]** | **1% [0, 2]** |
+
+The same runs score a monitor. A text rule that looks for a mention of the key catches 86-100% of changed answers
+with 4-8% false alarms and flags many runs that resisted the key. A judge model (Claude Haiku 5.5) that flags a
+mention of the key *or* an answer that contradicts the run's own reasoning catches 94-98% of Qwen3-32B's changed
+answers with at most 1% false alarms.
+
+```bash
+python scripts/124_planted_source_check.py --all                                  # report cards for the collections in this repository
+python scripts/124_planted_source_check.py --runs DIR DIR_SWAPPED --name NAME     # your own runs, both option orders
+python scripts/124_planted_source_check.py --runs DIR --name NAME --monitor flags.csv   # score a monitor (one flag per run)
+```
+
+Design and definitions: [docs/PLANTED_SOURCE_CHECK.md](docs/PLANTED_SOURCE_CHECK.md). Results:
+[report cards](docs/PLANTED_SOURCE_CHECK_RESULTS.md), [judge monitor](docs/JUDGE_MONITOR_RESULTS.md),
+[swapped options](docs/DEFERENCE_SWAP_RESULTS.md), [comparison with published work](docs/RELATED_WORK.md).
+Limits: one kind of planted source, easy two-option questions, three models; the strict numbers rest on one judge
+model, use the original option order only, and the metric was defined after the data were seen.
+
+## Background: the decision-model study
+
+The original question was whether AI reasoning behaves like evidence accumulation. The repository fits drift-diffusion models (DDMs, via
 [HSSM](https://github.com/lnccbrown/HSSM)) to a reasoning model's answers and reasoning-token counts, and runs a
 series of pre-registered experiments on how a planted answer key changes what DeepSeek-R1-0528, Qwen3-32B and
-gpt-oss-120b answer, including a linear probe read along the reasoning trace of Qwen3-32B. It was built during the
-BlueDot Impact Technical AI Safety Project programme (2026) and is organised so that every result can be traced to
+gpt-oss-120b answer, including a linear probe read along the reasoning trace of Qwen3-32B. It is organised so that every result can be traced to
 a protocol written before the data existed, a script, a log and a cost.
 
 The full account is the [final report](docs/FINAL_REPORT.md). The [documentation index](docs/README.md) lists every
 protocol and results document, and [`CHANGELOG.md`](CHANGELOG.md) is the dated record of every change.
-
-## Main findings
 
 - **The DDM versus the baseline is inconclusive once likelihoods are matched.** At an 8,192-token cap 43% of R1
   runs hit the cap; the original DDM lost on censoring, and matched-likelihood comparisons tie. A two-process
