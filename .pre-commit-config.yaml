@@ -8,4 +8,4 @@ repos:
       - id: ruff
         args: [--fix]
       - id: ruff-format
-        files: ^(ddm_evals/|conftest\.py|tests/package/)
+        files: ^(hidden_influence/|conftest\.py|tests/package/)

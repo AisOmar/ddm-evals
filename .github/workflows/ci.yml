@@ -19,7 +19,7 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install ruff
       - run: ruff check .
-      - run: ruff format --check ddm_evals conftest.py tests/package
+      - run: ruff format --check hidden_influence tests
 
   test:
     name: pytest (py${{ matrix.python-version }})
@@ -38,13 +38,5 @@ jobs:
           cache-dependency-path: pyproject.toml
       - run: python -m pip install --upgrade pip
       - run: python -m pip install -e ".[dev]"
-      - run: ddm-evals info
-      # Four frozen tests open absolute paths recorded in the hash-locked manifests under
-      # results/research_directions: the author's checkout path and macOS's /private/tmp. The manifests and the
-      # tests cannot be edited (their hashes are recorded in turn), so the runner recreates both paths as symlinks.
-      - name: Recreate the absolute paths recorded in the frozen manifests
-        run: |
-          sudo mkdir -p /Users/aisuluomar/Downloads /private
-          sudo ln -sfn "$GITHUB_WORKSPACE" /Users/aisuluomar/Downloads/ddm-evals
-          sudo ln -sfn /tmp /private/tmp
+      - run: hidden-influence check results/deference/model3
       - run: python -m pytest -q

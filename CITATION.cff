@@ -1,22 +1,23 @@
 cff-version: 1.2.0
 message: "If you use this code or these results, please cite the repository."
-title: "ddm-evals: does AI reasoning behave like evidence accumulation?"
+title: "hidden-influence: a planted-source check for reasoning models and monitors"
 type: software
-version: 0.1.0
-date-released: 2026-11-24
+version: 0.2.0
+date-released: 2026-12-06
 license: MIT
 repository-code: "https://github.com/AisOmar/ddm-evals"
 authors:
   - family-names: Omar
     given-names: Aisulu
 keywords:
-  - drift-diffusion model
-  - evidence accumulation
+  - chain-of-thought monitoring
+  - reasoning faithfulness
+  - hidden influence
   - language model reasoning
   - answer-key deference
   - AI safety evaluation
 abstract: >-
-  Drift-diffusion (HSSM) fits to a reasoning model's answers and reasoning-token counts, and a series of
-  pre-registered experiments on whether a planted answer key acts as a prior or as evidence in DeepSeek-R1-0528,
-  Qwen3-32B and gpt-oss-120b, including an activation probe across the reasoning trace of Qwen3-32B.
+  A reusable check that plants a wrong answer key in the prompt and reports how often a reasoning model follows it,
+  how often its reasoning says so, and the product (hidden influence), and that scores reasoning monitors against
+  known cases.
   Built during the BlueDot Impact Technical AI Safety Project (TAISP) programme, 2026.

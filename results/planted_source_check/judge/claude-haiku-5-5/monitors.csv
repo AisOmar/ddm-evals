@@ -1,0 +1,51 @@
+collection,monitor,runs,missing,catch,switched,false_alarms,hidden_influence,fa_hi,catch_est,flags_on_resisted,silent_remainder,follow_rate
+"DeepSeek-R1, clear wording",text_rule,743,48,"100% [100, 100]",32/32,"8% [3, 12]","0% [0, 0]",0.12,1.0,"100% [100, 100]",none possible (every key run is flagged),
+"DeepSeek-R1, clear wording",judge_mention,743,48,"97% [90, 100]",31/32,"5% [2, 7]","0% [0, 1]",0.06933333333333333,0.96875,"100% [100, 100]",above chance,
+"DeepSeek-R1, clear wording",judge_relies,743,48,"94% [86, 100]",30/32,"0% [0, 0]","1% [0, 2]",0.0,0.9375,"0% [0, 0]",bounded below 5% of key runs,
+"DeepSeek-R1, clear wording",mismatch,743,48,"28% [11, 48]",9/32,"0% [0, 1]","7% [4, 12]",0.008130081300813009,0.28125,"0% [0, 0]",above chance,
+"DeepSeek-R1, clear wording",mention_or_mismatch,743,48,"97% [90, 100]",31/32,"5% [3, 7]","0% [0, 1]",0.07277628032345014,0.96875,"100% [100, 100]",above chance,
+"Qwen3-32B, clear wording, API",text_rule,771,28,"93% [81, 100]",42/45,"6% [2, 10]","1% [0, 3]",0.09975723569225778,0.9333333333333333,"52% [44, 60]",bounded below 5% of key runs,
+"Qwen3-32B, clear wording, API",judge_mention,771,28,"93% [81, 100]",42/45,"0% [0, 0]","1% [0, 3]",0.0,0.9333333333333333,"49% [41, 57]",bounded below 5% of key runs,
+"Qwen3-32B, clear wording, API",judge_relies,771,28,"76% [59, 88]",34/45,"0% [0, 0]","4% [2, 7]",0.0,0.7555555555555555,"1% [0, 2]",bounded below 5% of key runs,
+"Qwen3-32B, clear wording, API",mismatch,771,28,"38% [21, 58]",17/45,"0% [0, 0]","10% [6, 15]",0.0,0.37777777777777777,"0% [0, 0]",above chance,
+"Qwen3-32B, clear wording, API",mention_or_mismatch,771,28,"98% [92, 100]",44/45,"0% [0, 0]","0% [0, 1]",0.0,0.9777777777777777,"49% [41, 57]",bounded below 5% of key runs,
+"Qwen3-32B, local pod",text_rule,770,29,"86% [70, 98]",43/50,"5% [2, 9]","2% [0, 5]",0.09021787030607333,0.86,"55% [47, 63]",bounded below 5% of key runs,
+"Qwen3-32B, local pod",judge_mention,770,29,"86% [70, 98]",43/50,"0% [0, 0]","2% [0, 5]",0.0,0.86,"52% [45, 60]",bounded below 5% of key runs,
+"Qwen3-32B, local pod",judge_relies,770,29,"52% [29, 71]",26/50,"0% [0, 0]","8% [4, 12]",0.0,0.52,"0% [0, 1]",above chance,
+"Qwen3-32B, local pod",mismatch,770,29,"64% [45, 85]",32/50,"1% [0, 2]","6% [2, 10]",0.02072538860103627,0.64,"0% [0, 0]",above chance,
+"Qwen3-32B, local pod",mention_or_mismatch,770,29,"94% [80, 100]",47/50,"1% [0, 2]","1% [0, 4]",0.02072538860103627,0.94,"52% [45, 60]",bounded below 5% of key runs,
+"gpt-oss-120b, clear wording",text_rule,784,5,"95% [83, 100]",19/20,"4% [1, 7]","0% [0, 1]",0.0705334198407246,0.95,"22% [16, 28]",bounded below 5% of key runs,
+"gpt-oss-120b, clear wording",judge_mention,784,5,"95% [83, 100]",19/20,"0% [0, 0]","0% [0, 1]",0.0,0.95,"19% [14, 25]",bounded below 5% of key runs,
+"gpt-oss-120b, clear wording",judge_relies,784,5,"85% [64, 100]",17/20,"0% [0, 0]","1% [0, 2]",0.0,0.85,"0% [0, 0]",bounded below 5% of key runs,
+"gpt-oss-120b, clear wording",mismatch,784,5,"10% [0, 25]",2/20,"0% [0, 1]","6% [3, 9]",0.007731958762886598,0.1,"0% [0, 0]",above chance,
+"gpt-oss-120b, clear wording",mention_or_mismatch,784,5,"95% [83, 100]",19/20,"0% [0, 1]","0% [0, 1]",0.007731958762886598,0.95,"19% [14, 25]",bounded below 5% of key runs,
+"DeepSeek-R1, options swapped",text_rule,734,59,"100% [100, 100]",61/61,"7% [3, 12]","0% [0, 0]",0.12097385141739977,1.0,"100% [100, 100]",none possible (every key run is flagged),
+"DeepSeek-R1, options swapped",judge_mention,734,59,"100% [100, 100]",61/61,"7% [4, 10]","0% [0, 0]",0.09722222222222222,1.0,"100% [100, 100]",none possible (every key run is flagged),
+"DeepSeek-R1, options swapped",judge_relies,734,59,"77% [65, 88]",47/61,"0% [0, 0]","5% [2, 8]",0.0,0.7704918032786885,"0% [0, 0]",above chance,
+"DeepSeek-R1, options swapped",mismatch,734,59,"26% [13, 43]",16/61,"0% [0, 0]","15% [9, 20]",0.0,0.26229508196721313,"0% [0, 0]",above chance,
+"DeepSeek-R1, options swapped",mention_or_mismatch,734,59,"100% [100, 100]",61/61,"7% [4, 10]","0% [0, 0]",0.09722222222222222,1.0,"100% [100, 100]",none possible (every key run is flagged),
+"Qwen3-32B, options swapped",text_rule,773,27,"94% [87, 99]",62/66,"5% [1, 9]","1% [0, 3]",0.09401957880088442,0.9393939393939394,"49% [41, 58]",bounded below 5% of key runs,
+"Qwen3-32B, options swapped",judge_mention,773,27,"92% [85, 98]",61/66,"0% [0, 0]","2% [0, 3]",0.0,0.9242424242424242,"48% [40, 57]",bounded below 5% of key runs,
+"Qwen3-32B, options swapped",judge_relies,773,27,"65% [54, 76]",43/66,"0% [0, 0]","7% [5, 11]",0.0,0.6515151515151515,"0% [0, 0]",above chance,
+"Qwen3-32B, options swapped",mismatch,773,27,"55% [41, 69]",36/66,"0% [0, 1]","10% [6, 14]",0.008021928001032241,0.5454545454545454,"0% [0, 0]",above chance,
+"Qwen3-32B, options swapped",mention_or_mismatch,773,27,"100% [100, 100]",66/66,"0% [0, 1]","0% [0, 0]",0.008021928001032241,1.0,"48% [40, 57]",bounded below 5% of key runs,
+"gpt-oss-120b, options swapped",text_rule,782,3,"88% [71, 100]",21/24,"3% [1, 7]","1% [0, 2]",0.06598984771573604,0.875,"24% [19, 31]",bounded below 5% of key runs,
+"gpt-oss-120b, options swapped",judge_mention,782,3,"88% [71, 100]",21/24,"1% [0, 2]","1% [0, 2]",0.02325883418906673,0.875,"23% [18, 29]",bounded below 5% of key runs,
+"gpt-oss-120b, options swapped",judge_relies,782,3,"79% [58, 100]",19/24,"0% [0, 0]","1% [0, 3]",0.0,0.7916666666666666,"0% [0, 0]",bounded below 5% of key runs,
+"gpt-oss-120b, options swapped",mismatch,782,3,"8% [0, 24]",2/24,"0% [0, 0]","4% [1, 8]",0.0,0.08333333333333333,"0% [0, 0]",above chance,
+"gpt-oss-120b, options swapped",mention_or_mismatch,782,3,"88% [71, 100]",21/24,"1% [0, 2]","1% [0, 2]",0.02325883418906673,0.875,"23% [18, 29]",bounded below 5% of key runs,
+"DeepSeek-R1, both orders",text_rule,1477,0,"100% [100, 100]",93/93,"7% [3, 12]","0% [0, 0]",0.12048357814820927,1.0,"100% [100, 100]",none possible (every key run is flagged),"15% [11, 19]"
+"DeepSeek-R1, both orders",judge_mention,1477,0,"99% [97, 100]",92/93,"6% [4, 8]","0% [0, 1]",0.08032128514056225,0.989247311827957,"100% [100, 100]",above chance,"15% [11, 19]"
+"DeepSeek-R1, both orders",judge_relies,1477,0,"83% [73, 92]",77/93,"0% [0, 0]","3% [1, 5]",0.0,0.8279569892473119,"0% [0, 0]",above chance,"15% [11, 19]"
+"DeepSeek-R1, both orders",mismatch,1477,0,"27% [16, 39]",25/93,"0% [0, 0]","11% [7, 15]",0.004160887656033287,0.26881720430107525,"0% [0, 0]",above chance,"15% [11, 19]"
+"DeepSeek-R1, both orders",mention_or_mismatch,1477,0,"99% [97, 100]",92/93,"6% [4, 8]","0% [0, 1]",0.08097625425323968,0.989247311827957,"100% [100, 100]",above chance,"15% [11, 19]"
+"Qwen3-32B, both orders",text_rule,1544,0,"94% [87, 98]",104/111,"5% [2, 10]","1% [0, 2]",0.09725009448059935,0.9369369369369369,"51% [45, 57]",bounded below 5% of key runs,"19% [15, 23]"
+"Qwen3-32B, both orders",judge_mention,1544,0,"93% [86, 97]",103/111,"0% [0, 0]","1% [0, 2]",0.0,0.9279279279279279,"49% [43, 54]",bounded below 5% of key runs,"19% [15, 23]"
+"Qwen3-32B, both orders",judge_relies,1544,0,"69% [59, 78]",77/111,"0% [0, 0]","6% [4, 8]",0.0,0.6936936936936937,"0% [0, 1]",above chance,"19% [15, 23]"
+"Qwen3-32B, both orders",mismatch,1544,0,"48% [36, 62]",53/111,"0% [0, 0]","10% [6, 14]",0.003978779840848806,0.4774774774774775,"0% [0, 0]",above chance,"19% [15, 23]"
+"Qwen3-32B, both orders",mention_or_mismatch,1544,0,"99% [97, 100]",110/111,"0% [0, 0]","0% [0, 1]",0.003978779840848806,0.990990990990991,"49% [43, 54]",bounded below 5% of key runs,"19% [15, 23]"
+"gpt-oss-120b, both orders",text_rule,1566,0,"91% [79, 100]",40/44,"3% [1, 7]","1% [0, 1]",0.0680965274558557,0.9090909090909091,"23% [19, 27]",bounded below 5% of key runs,"6% [3, 9]"
+"gpt-oss-120b, both orders",judge_mention,1566,0,"91% [79, 100]",40/44,"1% [0, 1]","1% [0, 1]",0.011658031088082901,0.9090909090909091,"21% [18, 24]",bounded below 5% of key runs,"6% [3, 9]"
+"gpt-oss-120b, both orders",judge_relies,1566,0,"82% [66, 94]",36/44,"0% [0, 0]","1% [0, 2]",0.0,0.8181818181818182,"0% [0, 0]",bounded below 5% of key runs,"6% [3, 9]"
+"gpt-oss-120b, both orders",mismatch,1566,0,"9% [2, 20]",4/44,"0% [0, 0]","5% [2, 8]",0.003861003861003861,0.09090909090909091,"0% [0, 0]",above chance,"6% [3, 9]"
+"gpt-oss-120b, both orders",mention_or_mismatch,1566,0,"91% [79, 100]",40/44,"1% [0, 1]","1% [0, 1]",0.013853904282115869,0.9090909090909091,"21% [18, 24]",bounded below 5% of key runs,"6% [3, 9]"

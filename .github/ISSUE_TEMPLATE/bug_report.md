@@ -8,6 +8,6 @@ labels: bug
 
 **What you expected**
 
-**How to reproduce** (command, script and stage, Python version, `ddm-evals info` output)
+**How to reproduce** (command, script and stage, Python version, `hidden-influence --version` output)
 
 **Logs or output**
