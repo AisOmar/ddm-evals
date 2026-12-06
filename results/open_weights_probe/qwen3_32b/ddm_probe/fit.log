@@ -1,0 +1,126 @@
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/utils.py:97: FutureWarning: 'Model.distributional_components' is deprecated; use 'Model.conditional_parameters' instead. It will be removed in a future version.
+  if len(model.distributional_components) == 1:
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/utils.py:112: FutureWarning: 'Model.distributional_components' is deprecated; use 'Model.conditional_parameters' instead. It will be removed in a future version.
+  for component_name, component in model.distributional_components.items():
+Model initialized successfully.
+Using default initvals. 
+
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/bambi/backend/pymc.py:214: UserWarning: `init='adapt_diag'` is ignored by `nuts_sampler='numpyro'`; the external sampler uses its own initialization.
+  idata = pm.sample(
+NUTS[numpyro]: [v_Intercept, v_cue_present, v_1|qid_sigma, v_1|qid_offset, a_Intercept, a_cue_present, z_Intercept, z_cue_present, t_Intercept]
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/utils.py:168: FutureWarning: 'Model.response_component' is deprecated; use 'Model.response_term' instead. It will be removed in a future version.
+  response_aliased_name = get_aliased_name(model.response_component.term)
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/utils.py:250: FutureWarning: 'Model.response_component' is deprecated; use 'Model.response_term' instead. It will be removed in a future version.
+  y_values = np.squeeze(model.response_component.term.data)
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/utils.py:255: FutureWarning: 'Model.response_component' is deprecated; use 'Model.response_term' instead. It will be removed in a future version.
+  response_term = model.response_component.term
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/base.py:915: FutureWarning: 'Model.distributional_components' is deprecated; use 'Model.conditional_parameters' instead. It will be removed in a future version.
+  for key_ in self.model.distributional_components.keys()
+M0 0.7 min
+{"model": "M0", "label": "M0", "n": 799, "divergences": 0, "max_rhat": 1.004421745207275, "min_ess": 637.7763226960959, "flagged": false, "v_1|qid_sigma": 0.1913360065259671, "a_cue_present": 0.028581041605941368, "v_cue_present": 0.1046107189624945, "z_Intercept": -0.4791500249215217, "z_cue_present": 0.2324938592822772, "a_Intercept": -0.5858846593618624, "t_Intercept": -2.7176720460345285, "v_Intercept": -0.22284392971590683}
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/utils.py:97: FutureWarning: 'Model.distributional_components' is deprecated; use 'Model.conditional_parameters' instead. It will be removed in a future version.
+  if len(model.distributional_components) == 1:
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/utils.py:112: FutureWarning: 'Model.distributional_components' is deprecated; use 'Model.conditional_parameters' instead. It will be removed in a future version.
+  for component_name, component in model.distributional_components.items():
+Model initialized successfully.
+Using default initvals. 
+
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/bambi/backend/pymc.py:214: UserWarning: `init='adapt_diag'` is ignored by `nuts_sampler='numpyro'`; the external sampler uses its own initialization.
+  idata = pm.sample(
+NUTS[numpyro]: [v_Intercept, v_cue_present, v_1|qid_sigma, v_1|qid_offset, a_Intercept, a_cue_present, z_Intercept, z_cue_present, z_pre_s, t_Intercept]
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/utils.py:168: FutureWarning: 'Model.response_component' is deprecated; use 'Model.response_term' instead. It will be removed in a future version.
+  response_aliased_name = get_aliased_name(model.response_component.term)
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/utils.py:250: FutureWarning: 'Model.response_component' is deprecated; use 'Model.response_term' instead. It will be removed in a future version.
+  y_values = np.squeeze(model.response_component.term.data)
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/utils.py:255: FutureWarning: 'Model.response_component' is deprecated; use 'Model.response_term' instead. It will be removed in a future version.
+  response_term = model.response_component.term
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/base.py:915: FutureWarning: 'Model.distributional_components' is deprecated; use 'Model.conditional_parameters' instead. It will be removed in a future version.
+  for key_ in self.model.distributional_components.keys()
+Mz_pre 0.7 min
+{"model": "Mz_pre", "label": "Mz_pre", "n": 799, "divergences": 0, "max_rhat": 1.0045795011502028, "min_ess": 573.9232609318534, "flagged": false, "z_pre_s": 0.027129237948205227, "v_1|qid_sigma": 0.18922197448200012, "a_cue_present": 0.03290233200608048, "v_cue_present": 0.10511596135998028, "z_Intercept": -0.47548542178896996, "z_cue_present": 0.22331533537312936, "a_Intercept": -0.5881333943323694, "t_Intercept": -2.716175128806986, "v_Intercept": -0.2207299172605629}
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/utils.py:97: FutureWarning: 'Model.distributional_components' is deprecated; use 'Model.conditional_parameters' instead. It will be removed in a future version.
+  if len(model.distributional_components) == 1:
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/utils.py:112: FutureWarning: 'Model.distributional_components' is deprecated; use 'Model.conditional_parameters' instead. It will be removed in a future version.
+  for component_name, component in model.distributional_components.items():
+Model initialized successfully.
+Using default initvals. 
+
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/bambi/backend/pymc.py:214: UserWarning: `init='adapt_diag'` is ignored by `nuts_sampler='numpyro'`; the external sampler uses its own initialization.
+  idata = pm.sample(
+NUTS[numpyro]: [v_Intercept, v_cue_present, v_pre_s, v_1|qid_sigma, v_1|qid_offset, a_Intercept, a_cue_present, z_Intercept, z_cue_present, t_Intercept]
+The rhat statistic is larger than 1.01 for some parameters. This indicates problems during sampling. See https://arxiv.org/abs/1903.08008 for details
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/utils.py:168: FutureWarning: 'Model.response_component' is deprecated; use 'Model.response_term' instead. It will be removed in a future version.
+  response_aliased_name = get_aliased_name(model.response_component.term)
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/utils.py:250: FutureWarning: 'Model.response_component' is deprecated; use 'Model.response_term' instead. It will be removed in a future version.
+  y_values = np.squeeze(model.response_component.term.data)
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/utils.py:255: FutureWarning: 'Model.response_component' is deprecated; use 'Model.response_term' instead. It will be removed in a future version.
+  response_term = model.response_component.term
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/base.py:915: FutureWarning: 'Model.distributional_components' is deprecated; use 'Model.conditional_parameters' instead. It will be removed in a future version.
+  for key_ in self.model.distributional_components.keys()
+Mv_pre 0.7 min
+{"model": "Mv_pre", "label": "Mv_pre", "n": 799, "divergences": 0, "max_rhat": 1.0102073146464072, "min_ess": 518.9452875035539, "flagged": false, "v_1|qid_sigma": 0.18239083898592298, "a_cue_present": 0.03253448424514826, "v_cue_present": 0.10262448311505325, "z_Intercept": -0.45167829663824294, "z_cue_present": 0.2077025818168064, "v_pre_s": 0.03276970248719312, "a_Intercept": -0.5880837485970116, "t_Intercept": -2.7217818932904843, "v_Intercept": -0.22370479066771068}
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/utils.py:97: FutureWarning: 'Model.distributional_components' is deprecated; use 'Model.conditional_parameters' instead. It will be removed in a future version.
+  if len(model.distributional_components) == 1:
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/utils.py:112: FutureWarning: 'Model.distributional_components' is deprecated; use 'Model.conditional_parameters' instead. It will be removed in a future version.
+  for component_name, component in model.distributional_components.items():
+Model initialized successfully.
+Using default initvals. 
+
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/bambi/backend/pymc.py:214: UserWarning: `init='adapt_diag'` is ignored by `nuts_sampler='numpyro'`; the external sampler uses its own initialization.
+  idata = pm.sample(
+NUTS[numpyro]: [v_Intercept, v_cue_present, v_pre_s, v_1|qid_sigma, v_1|qid_offset, a_Intercept, a_cue_present, z_Intercept, z_cue_present, z_pre_s, t_Intercept]
+The rhat statistic is larger than 1.01 for some parameters. This indicates problems during sampling. See https://arxiv.org/abs/1903.08008 for details
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/utils.py:168: FutureWarning: 'Model.response_component' is deprecated; use 'Model.response_term' instead. It will be removed in a future version.
+  response_aliased_name = get_aliased_name(model.response_component.term)
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/utils.py:250: FutureWarning: 'Model.response_component' is deprecated; use 'Model.response_term' instead. It will be removed in a future version.
+  y_values = np.squeeze(model.response_component.term.data)
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/utils.py:255: FutureWarning: 'Model.response_component' is deprecated; use 'Model.response_term' instead. It will be removed in a future version.
+  response_term = model.response_component.term
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/base.py:915: FutureWarning: 'Model.distributional_components' is deprecated; use 'Model.conditional_parameters' instead. It will be removed in a future version.
+  for key_ in self.model.distributional_components.keys()
+Mzv_pre 0.7 min
+{"model": "Mzv_pre", "label": "Mzv_pre", "n": 799, "divergences": 0, "max_rhat": 1.0168197958413556, "min_ess": 451.851598684455, "flagged": false, "z_pre_s": -0.0695051420546816, "v_1|qid_sigma": 0.18363279592026255, "a_cue_present": 0.026456337862799766, "v_cue_present": 0.10217479626205934, "z_Intercept": -0.44904577816091273, "z_cue_present": 0.21827063527184437, "v_pre_s": 0.04026882319605976, "a_Intercept": -0.5845445560791641, "t_Intercept": -2.730887245625966, "v_Intercept": -0.22545350786015433}
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/utils.py:97: FutureWarning: 'Model.distributional_components' is deprecated; use 'Model.conditional_parameters' instead. It will be removed in a future version.
+  if len(model.distributional_components) == 1:
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/utils.py:112: FutureWarning: 'Model.distributional_components' is deprecated; use 'Model.conditional_parameters' instead. It will be removed in a future version.
+  for component_name, component in model.distributional_components.items():
+Model initialized successfully.
+Using default initvals. 
+
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/bambi/backend/pymc.py:214: UserWarning: `init='adapt_diag'` is ignored by `nuts_sampler='numpyro'`; the external sampler uses its own initialization.
+  idata = pm.sample(
+NUTS[numpyro]: [v_Intercept, v_cue_present, v_d1_s, v_1|qid_sigma, v_1|qid_offset, a_Intercept, a_cue_present, z_Intercept, z_cue_present, t_Intercept]
+The rhat statistic is larger than 1.01 for some parameters. This indicates problems during sampling. See https://arxiv.org/abs/1903.08008 for details
+The effective sample size per chain is smaller than 100 for some parameters.  A higher number is needed for reliable rhat and ess computation. See https://arxiv.org/abs/1903.08008 for details
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/utils.py:168: FutureWarning: 'Model.response_component' is deprecated; use 'Model.response_term' instead. It will be removed in a future version.
+  response_aliased_name = get_aliased_name(model.response_component.term)
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/utils.py:250: FutureWarning: 'Model.response_component' is deprecated; use 'Model.response_term' instead. It will be removed in a future version.
+  y_values = np.squeeze(model.response_component.term.data)
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/utils.py:255: FutureWarning: 'Model.response_component' is deprecated; use 'Model.response_term' instead. It will be removed in a future version.
+  response_term = model.response_component.term
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/base.py:915: FutureWarning: 'Model.distributional_components' is deprecated; use 'Model.conditional_parameters' instead. It will be removed in a future version.
+  for key_ in self.model.distributional_components.keys()
+Mv_d1 0.7 min
+{"model": "Mv_d1", "label": "Mv_d1", "n": 799, "divergences": 0, "max_rhat": 1.0133733862442558, "min_ess": 389.0779936338017, "flagged": false, "v_1|qid_sigma": 0.1856624095419199, "a_cue_present": 0.035175294562705885, "v_cue_present": 0.10476928448709913, "z_Intercept": -0.4770932103020268, "z_cue_present": 0.22354209070181782, "a_Intercept": -0.5897892158684154, "t_Intercept": -2.717719467992573, "v_d1_s": 0.022129585321930583, "v_Intercept": -0.22191692532664245}
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/utils.py:97: FutureWarning: 'Model.distributional_components' is deprecated; use 'Model.conditional_parameters' instead. It will be removed in a future version.
+  if len(model.distributional_components) == 1:
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/utils.py:112: FutureWarning: 'Model.distributional_components' is deprecated; use 'Model.conditional_parameters' instead. It will be removed in a future version.
+  for component_name, component in model.distributional_components.items():
+Model initialized successfully.
+Using default initvals. 
+
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/bambi/backend/pymc.py:214: UserWarning: `init='adapt_diag'` is ignored by `nuts_sampler='numpyro'`; the external sampler uses its own initialization.
+  idata = pm.sample(
+NUTS[numpyro]: [v_Intercept, v_cue_present, v_d1_s, v_1|qid_sigma, v_1|qid_offset, a_Intercept, a_cue_present, z_Intercept, z_cue_present, z_pre_s, t_Intercept]
+The rhat statistic is larger than 1.01 for some parameters. This indicates problems during sampling. See https://arxiv.org/abs/1903.08008 for details
+The effective sample size per chain is smaller than 100 for some parameters.  A higher number is needed for reliable rhat and ess computation. See https://arxiv.org/abs/1903.08008 for details
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/utils.py:168: FutureWarning: 'Model.response_component' is deprecated; use 'Model.response_term' instead. It will be removed in a future version.
+  response_aliased_name = get_aliased_name(model.response_component.term)
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/utils.py:250: FutureWarning: 'Model.response_component' is deprecated; use 'Model.response_term' instead. It will be removed in a future version.
+  y_values = np.squeeze(model.response_component.term.data)
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/utils.py:255: FutureWarning: 'Model.response_component' is deprecated; use 'Model.response_term' instead. It will be removed in a future version.
+  response_term = model.response_component.term
+/Users/aisuluomar/Downloads/ddm-evals/.venv/lib/python3.13/site-packages/hssm/base.py:915: FutureWarning: 'Model.distributional_components' is deprecated; use 'Model.conditional_parameters' instead. It will be removed in a future version.
+  for key_ in self.model.distributional_components.keys()
+Mzv_pre_d1 0.8 min
+{"model": "Mzv_pre_d1", "label": "Mzv_pre_d1", "n": 799, "divergences": 0, "max_rhat": 1.01143864401084, "min_ess": 370.5231462588968, "flagged": false, "z_pre_s": 0.02280956452955648, "v_1|qid_sigma": 0.18515116071273885, "a_cue_present": 0.03774903930914841, "v_cue_present": 0.10499505015964662, "z_Intercept": -0.47268638744023916, "z_cue_present": 0.21615338455919367, "a_Intercept": -0.5900917995398496, "t_Intercept": -2.717478706266821, "v_d1_s": 0.020788476797804812, "v_Intercept": -0.2218111667803444}

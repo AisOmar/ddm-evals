@@ -1,0 +1,4 @@
+llm,standing_lean,key_changes_sensitivity,key_changes_criterion,standing_lean_logit,key_sensitivity_logit,key_criterion_logit
+DeepSeek-R1,not established (1 of 2),"stable, below 0 (2 of 2)",not established (0 of 2),not established (1 of 2),"stable, below 0 (2 of 2)",not established (0 of 2)
+Qwen3-32B,not established (0 of 3),"stable, below 0 (3 of 3)",not established (1 of 3),not established (0 of 3),"stable, below 0 (3 of 3)",not established (1 of 3)
+gpt-oss-120b,not established (0 of 2),"stable, below 0 (2 of 2)",not established (0 of 2),not established (0 of 2),"stable, below 0 (2 of 2)",not established (0 of 2)
