@@ -11,6 +11,13 @@ Every document under `docs/`, grouped by kind. Protocols are written before the 
 - [Claimed Source Reliability and Answer Key Deference in Three Language Models](DEFERENCE_RESEARCH_REPORT.md)
 - [Prior Research on Advice and Claimed Source Reliability](DEFERENCE_LITERATURE_COMPARISON.md)
 - [Results: answer probe across the reasoning trace of Qwen3-32B under the planted key](OPEN_WEIGHTS_PROBE_RESULTS.md)
+- [Related work, and a like-for-like comparison with Chen et al. (2025)](RELATED_WORK.md)
+- [Results: a DDM informed by the probe scores of the saved Qwen3-32B run](PROBE_INFORMED_DDM_RESULTS.md)
+- [Results: the preference for option B as a DDM bias](LETTER_BIAS_DDM_RESULTS.md)
+- [Results: a truth probe on the saved Qwen3-32B run](TRUTH_PROBE_RESULTS.md)
+- [Results: signal detection reading of the preference for B](SIGNAL_DETECTION_RESULTS.md)
+- [Results: the planted-source check on the existing collections](PLANTED_SOURCE_CHECK_RESULTS.md)
+- [Results: a model as a second monitor on the planted-source check](JUDGE_MONITOR_RESULTS.md)
 
 ## Pre-registrations, protocols and amendments
 
@@ -33,6 +40,13 @@ Every document under `docs/`, grouped by kind. Protocols are written before the 
 - [Separate 192-call reasoning-under-advice feasibility study](OPEN_DATASET_FEASIBILITY_PROTOCOL.md)
 - [Follow-up readouts on the saved Qwen3-32B probe run](OPEN_WEIGHTS_PROBE_FOLLOWUP_PROTOCOL.md)
 - [Protocol: an answer probe across the reasoning trace of Qwen3-32B under the planted key](OPEN_WEIGHTS_PROBE_PROTOCOL.md)
+- [Protocol: silent key runs in the saved Qwen3-32B probe scores, with a corrected mention rule](OPEN_WEIGHTS_PROBE_SILENT_PROTOCOL.md)
+- [Protocol: a DDM informed by the probe scores of the saved Qwen3-32B run](PROBE_INFORMED_DDM_PROTOCOL.md)
+- [Protocol: the preference for option B as a DDM bias, with a reproducibility check](LETTER_BIAS_DDM_PROTOCOL.md)
+- [Protocol: a truth probe on the saved Qwen3-32B run, next to the answer probe](TRUTH_PROBE_PROTOCOL.md)
+- [Protocol: signal detection reading of the preference for B and of the key's effect](SIGNAL_DETECTION_PROTOCOL.md)
+- [Design: the planted-source check, a fixed design and a report card](PLANTED_SOURCE_CHECK.md)
+- [Protocol: a model as a second monitor on the planted-source check](JUDGE_MONITOR_PROTOCOL.md)
 - [Qwen provider delivery comparison](QWEN_PROVIDER_COMPARISON_PROTOCOL.md)
 - [Qwen visible answer diagnostic](QWEN_VISIBLE_ANSWER_DIAGNOSTIC_PROTOCOL.md)
 - [Follow-up development after the 192-attempt feasibility run](RELIANCE_CALIBRATION_V2.md)

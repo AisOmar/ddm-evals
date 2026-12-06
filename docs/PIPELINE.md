@@ -423,6 +423,14 @@ Generated with `ddm-evals list` (first line of each module docstring). Scripts t
 | `115_letter_asymmetry` | Key effect and control error by the letter the key names, for every deference dataset on disk (added 2026-11-22 |
 | `116_deference_swap` | Swapped-option re-run of the readable-cue deference design (docs/DEFERENCE_SWAP_AMENDMENT.md, 2026-11-22). |
 | `117_cost_ledger` | Cost ledger from the raw API logs (added 2026-11-22 for the BlueDot grant accounting). No model calls. |
+| `118_hint_acknowledgement` | How often does the reasoning mention the planted hint when the hint changed the answer? (added 2026-12-05) |
+| `119_probe_silent` | Silent key runs in the saved Qwen3-32B probe scores (docs/OPEN_WEIGHTS_PROBE_SILENT_PROTOCOL.md, 2026-12-05). |
+| `120_probe_informed_ddm` | A DDM informed by the probe scores of the saved Qwen3-32B run (docs/PROBE_INFORMED_DDM_PROTOCOL.md, 2026-12-05). |
+| `121_letter_bias_ddm` | The preference for option B as a DDM bias, with a reproducibility check (docs/LETTER_BIAS_DDM_PROTOCOL.md, 2026-12-05). |
+| `122_truth_probe` | A truth probe on the saved Qwen3-32B run, next to the answer probe (docs/TRUTH_PROBE_PROTOCOL.md, 2026-12-05). |
+| `123_signal_detection` | Signal detection reading of the preference for B and of the key's effect (docs/SIGNAL_DETECTION_PROTOCOL.md, 2026-12-05). |
+| `124_planted_source_check` | The planted-source check: one report card per collection (docs/PLANTED_SOURCE_CHECK.md, 2026-12-06). |
+| `125_judge_monitor` | A model as a second monitor on the planted-source check (docs/JUDGE_MONITOR_PROTOCOL.md, 2026-12-06). |
 | `ddm_censoring` | Analytical censoring term for the DDM: log P(T > C | v, a, z, t)  (plan 4.1 / 6.2). |
 | `design` | Reproducible option counterbalancing for future collections. |
 | `diffusion_likelihood` | Stable analytical symmetric DDM / normally varying drift likelihoods. |

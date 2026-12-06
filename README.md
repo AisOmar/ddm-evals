@@ -61,6 +61,8 @@ make check                                   # ruff + pytest, offline, about ten
 
 python scripts/117_cost_ledger.py            # rebuild the cost ledger from the logs
 python scripts/115_letter_asymmetry.py       # letter-asymmetry readout on the saved deference data
+python scripts/124_planted_source_check.py --all   # report card: follow rate, disclosure, silent remainder, monitor quality
+python scripts/118_hint_acknowledgement.py   # does the reasoning mention the key when the key changed the answer
 ddm-evals run 113_probe_analyze --reuse-scores   # rebuild the probe readouts from saved scores
 ```
 
@@ -80,7 +82,7 @@ The step-by-step commands for every experiment, with their dates, costs and `--s
 
 ```
 ddm_evals/        the installable package: paths, config loader, script discovery, the ddm-evals command
-scripts/          the numbered pipeline (00_fetch_data.py ... 117_cost_ledger.py) and shared modules
+scripts/          the numbered pipeline (00_fetch_data.py ... 125_judge_monitor.py) and shared modules
 tests/            offline test-suite (pytest; tests/package/ covers the package and the frozen-input guard)
 docs/             protocols, pre-registrations, results documents, the final report, this runbook
 results/          every experiment's outputs: REPORT.md, tables, figures, manifests and hash locks
