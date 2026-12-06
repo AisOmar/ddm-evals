@@ -1,4 +1,0 @@
-llm,n_collections,z_Intercept,v_Intercept,z_cue_present,v_cue_present,z_keydir,v_keydir,standing_bias,key_amplified_bias,symmetric_key_effect
-DeepSeek-R1,2,not established,not established,not established,not established,stable,stable,not attributable,not attributable,both
-Qwen3-32B,3,not established,not established,not established,stable,not established,stable,not attributable,drift,drift
-gpt-oss-120b,2,not established,not established,not established,not established,stable,stable,not attributable,not attributable,both

@@ -1,8 +1,6 @@
-"""ddm-evals: does AI reasoning behave like evidence accumulation?
+"""ddm-evals: hidden influence, a planted-source check for reasoning models and reasoning monitors.
 
-A research codebase that fits drift-diffusion models (via HSSM) to a reasoning model's answers and
-reasoning-token counts, and runs the pre-registered deference, probe and follow-up experiments described in
-``docs/``. The numbered pipeline lives in ``scripts/``; this package is the small, stable entry point:
+The check and the collection scripts live in ``scripts/``; this package is the small entry point:
 
 * :mod:`ddm_evals.paths` -- where the checkout, data, docs, results and scripts are.
 * :mod:`ddm_evals.config` -- load ``config.yaml``, the study's single source of truth.

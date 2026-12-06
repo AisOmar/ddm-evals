@@ -1,8 +1,7 @@
 """Discover and load the pipeline scripts in ``scripts/``.
 
 The scripts are numbered, stand-alone programs (``24_deference.py``) plus a few shared modules (``outcomes.py``,
-``design.py``). Many are recorded by SHA-256 in the manifests under ``results/``, so they are never moved or
-renamed into a package; this module loads them in place, the same way the test-suite does.
+``design.py``). This module loads them in place, the same way the test-suite does.
 """
 
 from __future__ import annotations

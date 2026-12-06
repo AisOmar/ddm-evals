@@ -2,10 +2,9 @@
 
 * ``ddm-evals info``            -- version, checkout location, frozen model and a count of scripts and docs.
 * ``ddm-evals list``            -- every pipeline script with the first line of its docstring.
-* ``ddm-evals run 117_cost_ledger [args...]`` -- run a script in place (same as ``python scripts/117_cost_ledger.py``).
+* ``ddm-evals run 124_planted_source_check --all`` -- run a script in place (same as ``python scripts/124_...py``).
 
-Scripts that make paid API calls say so in their docstring and in ``docs/PIPELINE.md``; ``run`` does not add any
-safeguard of its own.
+Scripts that make paid API calls say so in their docstring; ``run`` does not add any safeguard of its own.
 """
 
 from __future__ import annotations
@@ -71,7 +70,7 @@ def build_parser() -> argparse.ArgumentParser:
     lst.set_defaults(func=cmd_list)
 
     run = sub.add_parser("run", help="run one script in place; arguments after the name are passed through")
-    run.add_argument("script", help="script name or number, e.g. 117_cost_ledger or 117")
+    run.add_argument("script", help="script name or number, e.g. 124_planted_source_check or 124")
     run.add_argument("args", nargs=argparse.REMAINDER, help="arguments for the script")
     run.set_defaults(func=cmd_run)
     return parser

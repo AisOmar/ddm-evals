@@ -5,13 +5,13 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ddm-evals"
 version = "0.1.0"
-description = "Hidden influence: a planted-source check for reasoning models and reasoning monitors, with the drift-diffusion and deference study it grew from."
+description = "Hidden influence: a planted-source check for reasoning models and reasoning monitors."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Aisulu Omar" }]
-keywords = ["monitoring", "chain-of-thought", "faithfulness", "drift-diffusion", "evidence-accumulation", "language-models", "reasoning", "AI-safety", "evaluation", "HSSM"]
+keywords = ["monitoring", "chain-of-thought", "faithfulness", "language-models", "reasoning", "AI-safety", "evaluation"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
@@ -34,14 +34,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Collection through Inspect and the provider SDKs (scripts 02, 22, 24, 25, 29, 31 ...).
-collect = ["inspect_ai>=0.3.277", "inspect_evals", "anthropic", "openai", "datasets", "tokenizers"]
-# Hierarchical DDM fits and the offline robustness, power and recovery drivers (scripts 05-21, 23, 110, 111).
-fit = ["hssm>=0.5.0", "arviz", "numpyro"]
-# Open-weights activation probe on a local GPU (scripts 112-114); see requirements-probe.txt for the bare box.
-probe = ["torch", "transformers>=5", "accelerate", "huggingface_hub"]
+# Collection of new runs through Inspect (scripts 02, 24) and the judge calls (script 125).
+collect = ["inspect_ai>=0.3.277", "openai", "requests", "tokenizers"]
 dev = ["pytest>=8", "ruff>=0.6", "build", "pre-commit"]
-all = ["ddm-evals[collect,fit,probe,dev]"]
+all = ["ddm-evals[collect,dev]"]
 
 [project.scripts]
 ddm-evals = "ddm_evals.cli:main"
@@ -51,7 +47,6 @@ Homepage = "https://github.com/AisOmar/ddm-evals"
 Repository = "https://github.com/AisOmar/ddm-evals"
 Issues = "https://github.com/AisOmar/ddm-evals/issues"
 Changelog = "https://github.com/AisOmar/ddm-evals/blob/main/CHANGELOG.md"
-"Final report" = "https://github.com/AisOmar/ddm-evals/blob/main/docs/FINAL_REPORT.md"
 
 [tool.setuptools]
 packages = ["ddm_evals"]
@@ -65,10 +60,8 @@ filterwarnings = ["ignore::DeprecationWarning"]
 [tool.ruff]
 line-length = 120
 target-version = "py311"
-# scripts/ and the top-level tests/ are frozen research artifacts: their SHA-256 hashes are recorded in the
-# manifests under results/research_directions, so they are not reformatted. New code (the package, conftest.py and
-# tests/package/) is linted in full.
-extend-exclude = ["scripts", "tests/test_*.py", ".venv*", "data", "results", "logs"]
+# scripts/ keeps the dense style it was written in; the package, conftest.py and tests/package/ are linted in full.
+extend-exclude = ["scripts", ".venv*", "data", "results", "logs"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]

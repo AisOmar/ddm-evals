@@ -13,16 +13,11 @@ keywords:
   - chain-of-thought monitoring
   - reasoning faithfulness
   - hidden influence
-  - drift-diffusion model
-  - evidence accumulation
   - language model reasoning
   - answer-key deference
   - AI safety evaluation
 abstract: >-
   A reusable check that plants a wrong answer key in the prompt and reports how often a reasoning model follows it,
   how often its reasoning says so, and the product (hidden influence), and that scores reasoning monitors against
-  known cases. Background study:
-  Drift-diffusion (HSSM) fits to a reasoning model's answers and reasoning-token counts, and a series of
-  pre-registered experiments on whether a planted answer key acts as a prior or as evidence in DeepSeek-R1-0528,
-  Qwen3-32B and gpt-oss-120b, including an activation probe across the reasoning trace of Qwen3-32B.
+  known cases.
   Built during the BlueDot Impact Technical AI Safety Project (TAISP) programme, 2026.

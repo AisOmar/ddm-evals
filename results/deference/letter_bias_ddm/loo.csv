@@ -1,8 +1,0 @@
-llm,collection,elpd_diff,se,bias_terms_predict
-DeepSeek-R1,clear wording (Oct),-3.1332448195186995,1.2941920653723582,False
-DeepSeek-R1,held-out wordings,-4.136270419533243,3.038456813077447,False
-Qwen3-32B,"clear wording, API (Oct)",0.9043241198525411,2.5386903460171766,False
-Qwen3-32B,local pod (Nov),7.7537592482708275,4.479649058058203,False
-Qwen3-32B,held-out wordings,-0.052149041837413534,1.0633234349737035,False
-gpt-oss-120b,clear wording (Oct),3.2653428343680737,2.2834375550762624,False
-gpt-oss-120b,held-out wordings,-1.2401559942947324,0.7552265115366088,False
